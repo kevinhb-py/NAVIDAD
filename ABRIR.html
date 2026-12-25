@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Carta Navideña 2026 | Kevin</title>
+
+  <!-- Google Fonts: Cormorant Garamond (título cálido) y Plus Jakarta Sans (lectura limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0B0B0D;
+      --surface-card: #141418;
+      --surface-elevated: #1B1B21;
+      --maroon-main: #8B111A;
+      --maroon-bright: #A81722;
+      --maroon-dark: #5E0B11;
+      --text-white: #FAFAFA;
+      --text-muted: #A8A8B3;
+      --gold-accent: #E5C158;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-maroon: rgba(168, 23, 34, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(139, 17, 26, 0.22) 0%, rgba(11, 11, 13, 0.96) 58%),
+        radial-gradient(circle at 50% 100%, rgba(94, 11, 17, 0.16) 0%, transparent 50%);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 14px 12px 28px;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 28px 16px 40px;
+      }
+    }
+
+    /* =====================================================================
+       1. SOBRE INTERACTIVO DE APERTURA
+       ===================================================================== */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139, 17, 26, 0.26) 0%, rgba(11, 11, 13, 0.98) 65%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .envelope-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-scene {
+      width: 100%;
+      max-width: 340px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(160deg, #1A1A20 0%, #111115 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(168, 23, 34, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(139, 17, 26, 0.18);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-scene:active .envelope-box {
+      transform: scale(0.98);
+    }
+
+    /* Carta asomando al abrir */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 175px;
+      background: linear-gradient(180deg, #1E1E24 0%, #141418 100%);
+      border: 1px solid rgba(232, 200, 130, 0.28);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      transform: translateY(18px);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-overlay.is-opening .envelope-letter-peek {
+      transform: translateY(-58px);
+    }
+
+    /* Bolsillo inferior del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #17171C 0%, #121216 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top right, transparent 49.4%, rgba(168, 23, 34, 0.35) 50%, transparent 50.6%),
+        linear-gradient(to top left, transparent 49.4%, rgba(168, 23, 34, 0.35) 50%, transparent 50.6%);
+    }
+
+    /* Solapa superior animada */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 128px;
+      background: linear-gradient(180deg, #211518 0%, #161216 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-bottom: 1px solid rgba(168, 23, 34, 0.45);
+    }
+
+    .envelope-overlay.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    /* Sello de lacre granate */
+    .wax-seal {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--maroon-bright) 0%, var(--maroon-main) 58%, var(--maroon-dark) 100%);
+      border: 2px solid rgba(232, 200, 130, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    .wax-seal span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-accent);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .envelope-overlay.is-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.25);
+      opacity: 0;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 0 0 rgba(168, 23, 34, 0.45); }
+      50% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 0 10px rgba(168, 23, 34, 0); }
+    }
+
+    .envelope-caption {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .envelope-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-white);
+      letter-spacing: 0.01em;
+    }
+
+    .envelope-recipient {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--gold-accent);
+      font-weight: 500;
+    }
+
+    .envelope-hint {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(139, 17, 26, 0.25);
+      border: 1px solid var(--border-maroon);
+      color: var(--text-white);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       2. TARJETA PRINCIPAL (CARTA NAVIDEÑA MOBILE-FIRST)
+       ===================================================================== */
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-card);
+      border-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(168, 23, 34, 0.14);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-shell.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Línea superior decorativa en granate */
+    .card-top-accent {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, var(--maroon-main) 25%, var(--gold-accent) 50%, var(--maroon-main) 75%, transparent 100%);
+    }
+
+    .card-header {
+      padding: 20px 20px 10px;
+      text-align: center;
+    }
+
+    .recipient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139, 17, 26, 0.22);
+      border: 1px solid rgba(168, 23, 34, 0.42);
+      color: var(--gold-accent);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-white);
+      letter-spacing: -0.01em;
+    }
+
+    .card-title span {
+      color: var(--gold-accent);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       3. ESCENARIO DEL ÁRBOL 3D + SILUETA DE PUENTE Y EDIFICIOS
+       ===================================================================== */
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      margin-top: 4px;
+      background: radial-gradient(circle at 50% 42%, rgba(139, 17, 26, 0.14) 0%, rgba(14, 14, 18, 0.96) 72%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 420px) {
+      .tree-stage {
+        height: 390px;
+      }
+    }
+
+    #treeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      position: relative;
+      z-index: 2;
+    }
+
+    #treeCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Indicador flotante de modo / feedback */
+    .stage-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 11, 13, 0.84);
+      border: 1px solid rgba(232, 200, 130, 0.35);
+      color: var(--text-white);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .stage-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tree-micro-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 8px 16px 2px;
+      transition: opacity 0.6s ease;
+    }
+
+    /* =====================================================================
+       4. CONTROLES COMPACTOS BAJO EL ÁRBOL
+       ===================================================================== */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 16px 6px;
+    }
+
+    .pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 9px 4px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn .ico {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-btn.is-active {
+      background: rgba(139, 17, 26, 0.34);
+      border-color: var(--maroon-bright);
+      color: var(--gold-accent);
+      box-shadow: 0 0 16px rgba(139, 17, 26, 0.28);
+    }
+
+    /* =====================================================================
+       5. SEPARADOR ONDA SÍSMICA ANIMADA EN VIVO
+       ===================================================================== */
+    .seismic-divider {
+      padding: 8px 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #seismicCanvas {
+      width: 100%;
+      height: 30px;
+      display: block;
+    }
+
+    /* =====================================================================
+       6. CUERPO DE LA CARTA Y PESTAÑAS DE DESTINATARIO
+       ===================================================================== */
+    .letter-section {
+      padding: 6px 22px 20px;
+    }
+
+    .audience-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-pill {
+      padding: 7px 4px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-pill.is-active {
+      background: var(--maroon-main);
+      border-color: var(--maroon-bright);
+      color: var(--text-white);
+    }
+
+    .letter-body {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #E4E4EA;
+      font-weight: 300;
+    }
+
+    .letter-body p + p {
+      margin-top: 12px;
+    }
+
+    .letter-body strong {
+      color: var(--text-white);
+      font-weight: 500;
+    }
+
+    .letter-fade {
+      animation: letterFade 0.35s ease;
+    }
+
+    @keyframes letterFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .signature-block {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .signature-greeting {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .signature-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.1;
+    }
+
+    /* =====================================================================
+       7. PIE DE REDES SOCIALES (COMPACTO DENTRO DE LA CARTA)
+       ===================================================================== */
+    .social-footer {
+      background: rgba(11, 11, 13, 0.55);
+      border-top: 1px solid var(--border-subtle);
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .social-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .social-icon-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-icon-link svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .social-icon-link:hover,
+    .social-icon-link:active {
+      background: var(--maroon-main);
+      border-color: var(--maroon-bright);
+      color: var(--text-white);
+      transform: translateY(-2px);
+    }
+
+    /* Escena animada final: Obra, Edificios, Puente, BIM y Sismo */
+    .civil-finale-wrap {
+      width: 100%;
+      margin-top: 4px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 16, 22, 0.92) 0%, rgba(10, 10, 13, 0.98) 100%);
+      border: 1px solid rgba(168, 23, 34, 0.28);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    #civilFinaleCanvas {
+      width: 100%;
+      height: 118px;
+      display: block;
+    }
+
+    .card-tiny-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: rgba(168, 168, 179, 0.55);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================== -->
+  <!-- 1. SOBRE INTERACTIVO DE BIENVENIDA                                  -->
+  <!-- =================================================================== -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-label="Abrir carta navideña">
+    <div id="envelopeTrigger" class="envelope-scene">
+      <div class="envelope-box">
+        <div class="envelope-letter-peek">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:22px; color:#FAFAFA; font-weight:700;">¡Feliz Navidad!</div>
+          <div style="font-size:11px; color:#E5C158; margin-top:4px;">De parte de Kevin HB</div>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true"><span>HB</span></div>
+      </div>
+
+      <div class="envelope-caption">
+        <h1 class="envelope-title">Tienes una carta navideña</h1>
+        <p id="envRecipient" class="envelope-recipient"></p>
+        <div class="envelope-hint">✨ Toca el sobre para abrir</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 2. CARTA NAVIDEÑA PRINCIPAL                                         -->
+  <!-- =================================================================== -->
+  <main id="cardShell" class="card-shell" aria-live="polite">
+    <div class="card-top-accent"></div>
+
+    <!-- Cabecera cálida de la carta -->
+    <header class="card-header">
+      <div id="cardRecipient" class="recipient-pill">Para alguien especial</div>
+      <h2 class="card-title">Feliz Navidad <span>2026</span></h2>
+    </header>
+
+    <!-- Escenario del Árbol 3D Interactivo con Skyline y Puente Animados -->
+    <section class="tree-stage" aria-label="Árbol de Navidad 3D interactivo">
+      <div id="stageToast" class="stage-toast">Brillo Navideño</div>
+      <canvas id="treeCanvas"></canvas>
+    </section>
+
+    <p id="microHint" class="tree-micro-hint">Toca el árbol o la estrella ✨ · Desliza para girar</p>
+
+    <!-- 3 Controles compactos -->
+    <div class="controls-row">
+      <button id="btnWish" type="button" class="pill-btn">
+        <span class="ico">✨</span>
+        <span>Destellos</span>
+      </button>
+      <button id="btnBim" type="button" class="pill-btn">
+        <span class="ico">📐</span>
+        <span id="bimLabel">Vista BIM</span>
+      </button>
+      <button id="btnMusic" type="button" class="pill-btn">
+        <span class="ico">🎵</span>
+        <span id="musicLabel">Música</span>
+      </button>
+    </div>
+
+    <!-- Separador decorativo de onda sísmica animada en tiempo real -->
+    <div class="seismic-divider" aria-hidden="true">
+      <canvas id="seismicCanvas"></canvas>
+    </div>
+
+    <!-- Mensaje de la Carta -->
+    <section class="letter-section">
+      <div class="audience-tabs" role="tablist" aria-label="Elegir dedicatoria">
+        <button type="button" data-tab="general" class="tab-pill is-active">General</button>
+        <button type="button" data-tab="amigos" class="tab-pill">Amigos</button>
+        <button type="button" data-tab="inges" class="tab-pill">Inges</button>
+        <button type="button" data-tab="familia" class="tab-pill">Familia</button>
+      </div>
+
+      <div id="letterBody" class="letter-body"></div>
+
+      <div class="signature-block">
+        <span class="signature-greeting">Un fuerte abrazo,</span>
+        <span class="signature-name">Kevin HB</span>
+      </div>
+    </section>
+
+    <!-- Pie compacto de Redes Sociales -->
+    <footer class="social-footer">
+      <!-- Bloque 1: Kevin HB -->
+      <div class="social-group">
+        <span class="social-label">Kevin HB</span>
+        <div class="social-row">
+          <a class="social-icon-link" href="https://www.instagram.com/kevinhb88" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Kevin" title="Instagram">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.tiktok.com/@kevin.hb20" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Kevin" title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.facebook.com/kevinsamuel.hilazacabarrios" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Kevin" title="Facebook">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.youtube.com/@kevinhilasacabarrios3388" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Kevin" title="YouTube">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://atom.bio/kevindelbarrio" target="_blank" rel="noopener noreferrer" aria-label="Atom.bio de Kevin" title="Atom.bio">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.linkedin.com/in/kevinhb2020/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Kevin" title="LinkedIn">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bloque 2: MANCONS S.A.C. -->
+      <div class="social-group">
+        <span class="social-label">MANCONS S.A.C.</span>
+        <div class="social-row">
+          <a class="social-icon-link" href="https://www.atom.bio/mancons_sac" target="_blank" rel="noopener noreferrer" aria-label="Atom.bio de MANCONS S.A.C." title="Atom.bio">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.tiktok.com/@mancons_sac" target="_blank" rel="noopener noreferrer" aria-label="TikTok de MANCONS S.A.C." title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.youtube.com/@MANCONSCONSTRUCTORA/videos" target="_blank" rel="noopener noreferrer" aria-label="YouTube de MANCONS S.A.C." title="YouTube">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a class="social-icon-link" href="https://www.pinterest.com/manconsc/?invite_code=bd845e6e60354566850a63f2aa917824&sender=221802487807447095" target="_blank" rel="noopener noreferrer" aria-label="Pinterest de MANCONS S.A.C." title="Pinterest">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Escena visual final animada (Obra, Edificios, Puente, BIM y Sismo) -->
+      <div class="civil-finale-wrap" aria-label="Animación visual de obra, edificios, puente, BIM y onda sísmica">
+        <canvas id="civilFinaleCanvas"></canvas>
+      </div>
+
+      <p class="card-tiny-note">Con mucho cariño · Navidad 2026</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. PERSONALIZACIÓN POR URL (?para=Nombre) Y TEXTOS DE LA CARTA
+       * ------------------------------------------------------------------- */
+      const params = new URLSearchParams(window.location.search);
+      const rawName = params.get('para');
+      const customName = rawName && rawName.trim() ? rawName.trim().slice(0, 50) : '';
+      const rawTipo = (params.get('tipo') || '').trim().toLowerCase();
+      const validTabs = ['general', 'amigos', 'inges', 'familia'];
+      const initialTab = validTabs.includes(rawTipo) ? rawTipo : 'general';
+
+      const envRecipient = document.getElementById('envRecipient');
+      const cardRecipient = document.getElementById('cardRecipient');
+
+      if (customName) {
+        envRecipient.textContent = `Para: ${customName}`;
+        cardRecipient.textContent = `Para: ${customName}`;
+      } else {
+        envRecipient.textContent = 'Para ti y los tuyos';
+        cardRecipient.textContent = 'Para ti y los tuyos';
+      }
+
+      const salutation = customName ? `Querido/a ${customName},` : 'Hola,';
+
+      const letters = {
+        general: `
+          <p>${salutation}</p>
+          <p>Quería enviarte un saludo cálido en esta Navidad 2026 y agradecerte por haber coincidido en algún momento de este año. A veces los días pasan rápido, pero estas fechas siempre invitan a hacer una pausa y valorar a las personas buenas que nos rodean.</p>
+          <p>Te deseo una Nochebuena tranquila, con paz, salud y merecido descanso. Que el 2027 llegue lleno de buenos momentos y <strong>metas cumplidas</strong>.</p>
+        `,
+        amigos: `
+          <p>${customName ? `Querido/a ${customName},` : 'Queridos amigos, amigas y patas,'}</p>
+          <p>Gracias de corazón por las risas, las charlas largas, los buenos recuerdos y por estar ahí incluso en los días pesados. Contar con gente tan sincera y buena onda hace que cualquier etapa del camino sea mucho más ligera.</p>
+          <p>Les deseo una Navidad genial junto a los suyos. ¡Que en el 2027 sigamos coincidiendo, celebrando y compartiendo <strong>muchas más historias</strong>!</p>
+        `,
+        inges: `
+          <p>${customName ? `Estimado/a ${customName},` : 'Estimados inges, colegas y docentes,'}</p>
+          <p>Quiero agradecerles sinceramente por las enseñanzas, la confianza, los consejos y cada reto compartido a lo largo de este año. Es un gusto coincidir con profesionales y personas de quienes siempre se aprende algo valioso.</p>
+          <p>Les deseo unas fiestas muy tranquilas junto a sus familias y un 2027 con <strong>proyectos sólidos</strong>, buena salud y mucho éxito en todo lo que emprendan.</p>
+        `,
+        familia: `
+          <p>${customName ? `Querido/a ${customName},` : 'Querida familia,'}</p>
+          <p>Gracias por ser siempre el verdadero cimiento y el apoyo incondicional en cada paso que doy. No importa qué tan ocupados sean los días, saber que cuento con su cariño y respaldo es el regalo más grande que tengo.</p>
+          <p>Les deseo mucha salud, unión, abrazos largos en esta Nochebuena y un 2027 lleno de <strong>paz y bendiciones</strong> para nuestro hogar.</p>
+        `
+      };
+
+      const letterBody = document.getElementById('letterBody');
+      const tabPills = document.querySelectorAll('.tab-pill');
+
+      function showTab(key) {
+        letterBody.classList.remove('letter-fade');
+        void letterBody.offsetWidth;
+        letterBody.innerHTML = letters[key] || letters.general;
+        letterBody.classList.add('letter-fade');
+
+        tabPills.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.tab === key);
+        });
+        if (typeof triggerSeismicImpulse === 'function') {
+          triggerSeismicImpulse(0.75);
+        }
+      }
+
+      tabPills.forEach((btn) => {
+        btn.addEventListener('click', () => showTab(btn.dataset.tab));
+      });
+
+      /* -------------------------------------------------------------------
+       * 2. APERTURA DEL SOBRE INTERACTIVO
+       * ------------------------------------------------------------------- */
+      const envelopeOverlay = document.getElementById('envelopeOverlay');
+      const envelopeTrigger = document.getElementById('envelopeTrigger');
+      const cardShell = document.getElementById('cardShell');
+      let envelopeOpened = false;
+
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeOverlay.classList.add('is-opening');
+
+        setTimeout(() => {
+          envelopeOverlay.classList.add('is-hidden');
+          cardShell.classList.add('is-visible');
+          resizeCanvas();
+          resizeSeismicCanvas();
+          resizeCivilCanvas();
+          // Lluvia festiva dorada y granate al revelar la carta
+          triggerTreeBurst(width * 0.5, height * 0.42, true);
+          launchFirework(width * 0.28, height * 0.24);
+          launchFirework(width * 0.72, height * 0.22);
+          triggerSeismicImpulse(1.2);
+        }, 620);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+
+      /* -------------------------------------------------------------------
+       * 3. CAJA MUSICAL CELESTA MEJORADA (ARMONÍA + ECO SUAVE EN WEB AUDIO)
+       * ------------------------------------------------------------------- */
+      let audioCtx = null;
+      let masterGain = null;
+      let musicBus = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      let noteIdx = 0;
+
+      // Melodía navideña con acompañamiento armónico: [notaMelodíaHz, notaBajoHz, duraciónMs]
+      const musicBoxNotes = [
+        [659.25, 261.63, 270], [659.25, 0, 270], [659.25, 329.63, 520],
+        [659.25, 261.63, 270], [659.25, 0, 270], [659.25, 329.63, 520],
+        [659.25, 261.63, 270], [783.99, 329.63, 270], [523.25, 261.63, 380], [587.33, 293.66, 180], [659.25, 261.63, 760],
+        [698.46, 349.23, 270], [698.46, 0, 270], [698.46, 261.63, 380], [698.46, 0, 180],
+        [698.46, 349.23, 270], [659.25, 261.63, 270], [659.25, 0, 270], [659.25, 329.63, 270],
+        [659.25, 293.66, 270], [587.33, 196.00, 270], [587.33, 0, 270], [659.25, 246.94, 270], [587.33, 196.00, 480], [783.99, 246.94, 560],
+        [659.25, 261.63, 270], [659.25, 0, 270], [659.25, 329.63, 520],
+        [659.25, 261.63, 270], [659.25, 0, 270], [659.25, 329.63, 520],
+        [659.25, 261.63, 270], [783.99, 329.63, 270], [523.25, 261.63, 380], [587.33, 293.66, 180], [659.25, 261.63, 760],
+        [698.46, 349.23, 270], [698.46, 0, 270], [698.46, 261.63, 380], [698.46, 0, 180],
+        [698.46, 349.23, 270], [659.25, 261.63, 270], [659.25, 0, 270], [783.99, 196.00, 270],
+        [783.99, 196.00, 270], [698.46, 246.94, 270], [587.33, 196.00, 270], [523.25, 261.63, 860]
+      ];
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return false;
+            audioCtx = new AudioContextClass();
+
+            // Cadena de audio cálida: filtro pasa-bajos + eco ambiental suave
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.72;
+
+            const lowpass = audioCtx.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.value = 3400;
+            lowpass.Q.value = 0.7;
+
+            const delay = audioCtx.createDelay();
+            delay.delayTime.value = 0.24;
+
+            const feedback = audioCtx.createGain();
+            feedback.gain.value = 0.26;
+
+            const wetGain = audioCtx.createGain();
+            wetGain.gain.value = 0.34;
+
+            musicBus = audioCtx.createGain();
+            musicBus.gain.value = 1.0;
+
+            musicBus.connect(lowpass);
+            lowpass.connect(masterGain);
+
+            // Envío al eco cálido
+            lowpass.connect(delay);
+            delay.connect(feedback);
+            feedback.connect(delay);
+            delay.connect(wetGain);
+            wetGain.connect(masterGain);
+
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return !!audioCtx;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Sintetizador tipo celesta / caja musical con armónico cristalino
+      function playCelestaNote(freq, durSec, volume, isBass) {
+        if (!audioCtx || !musicBus || !freq) return;
+        const now = audioCtx.currentTime;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = isBass ? 'sine' : 'triangle';
+        osc2.frequency.setValueAtTime(isBass ? freq * 1.5 : freq * 2, now);
+
+        const overtoneGain = audioCtx.createGain();
+        overtoneGain.gain.value = isBass ? 0.16 : 0.14;
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(volume, now + (isBass ? 0.04 : 0.014));
+        env.gain.exponentialRampToValueAtTime(volume * 0.28, now + durSec * 0.55);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.32);
+
+        osc1.connect(env);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(env);
+        env.connect(musicBus);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec + 0.36);
+        osc2.stop(now + durSec + 0.36);
+      }
+
+      // Campanita brillante al tocar el árbol, estrella o escena final
+      function playChime(freq) {
+        if (!musicPlaying || !audioCtx) return;
+        try {
+          playCelestaNote(freq, 0.42, 0.085, false);
+          setTimeout(() => {
+            if (musicPlaying && audioCtx) {
+              playCelestaNote(freq * 1.25, 0.35, 0.045, false);
+            }
+          }, 55);
+        } catch (e) {}
+      }
+
+      function stepMusic() {
+        if (!musicPlaying || !audioCtx) return;
+        const [melodyFreq, bassFreq, dur] = musicBoxNotes[noteIdx];
+        noteIdx = (noteIdx + 1) % musicBoxNotes.length;
+
+        const durSec = dur / 1000;
+        playCelestaNote(melodyFreq, durSec, 0.095, false);
+        if (bassFreq > 0) {
+          playCelestaNote(bassFreq, durSec * 1.55, 0.048, true);
+        }
+
+        musicTimer = setTimeout(stepMusic, dur + 32);
+      }
+
+      const btnMusic = document.getElementById('btnMusic');
+      const musicLabel = document.getElementById('musicLabel');
+
+      btnMusic.addEventListener('click', () => {
+        if (!musicPlaying) {
+          if (!ensureAudioContext()) {
+            showToast('Audio no disponible');
+            return;
+          }
+          musicPlaying = true;
+          noteIdx = 0;
+          btnMusic.classList.add('is-active');
+          musicLabel.textContent = 'Sonando';
+          stepMusic();
+          showToast('🎵 Música navideña activada');
+        } else {
+          musicPlaying = false;
+          clearTimeout(musicTimer);
+          btnMusic.classList.remove('is-active');
+          musicLabel.textContent = 'Música';
+          showToast('Música en pausa');
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. MOTOR 3D DEL ÁRBOL + SKYLINE ANIMADO + PUENTE + SISMÓGRAFO EN VIVO
+       * ------------------------------------------------------------------- */
+      const canvas = document.getElementById('treeCanvas');
+      const ctx = canvas.getContext('2d');
+      const seismicCanvas = document.getElementById('seismicCanvas');
+      const sCtx = seismicCanvas.getContext('2d');
+
+      const stageToast = document.getElementById('stageToast');
+      const microHint = document.getElementById('microHint');
+      const btnBim = document.getElementById('btnBim');
+      const bimLabel = document.getElementById('bimLabel');
+      const btnWish = document.getElementById('btnWish');
+
+      let width = 360;
+      let height = 360;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Estado del separador sísmico animado
+      let sWidth = 360;
+      let sHeight = 30;
+      let seismicEnergy = 0.25;
+      let seismicPhase = 0;
+
+      // Estado de la escena animada final (Obra, Edificios, Puente, BIM y Sismo)
+      const civilCanvas = document.getElementById('civilFinaleCanvas');
+      const cCtx = civilCanvas.getContext('2d');
+      let cWidth = 360;
+      let cHeight = 118;
+      let finaleSeismic = 0.35;
+      let finaleScanBoost = 0;
+
+      function triggerSeismicImpulse(amount) {
+        seismicEnergy = Math.min(1.6, Math.max(seismicEnergy, amount));
+        finaleSeismic = Math.min(1.8, Math.max(finaleSeismic, amount * 1.05));
+      }
+
+      function resizeCivilCanvas() {
+        const rect = civilCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        cWidth = rect.width;
+        cHeight = rect.height;
+        civilCanvas.width = Math.floor(cWidth * dpr);
+        civilCanvas.height = Math.floor(cHeight * dpr);
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      civilCanvas.addEventListener('click', () => {
+        triggerSeismicImpulse(1.55);
+        finaleScanBoost = 1.0;
+        playChime(987.77);
+      });
+
+      function renderCivilFinale(time) {
+        cCtx.clearRect(0, 0, cWidth, cHeight);
+        finaleSeismic += (0.28 - finaleSeismic) * 0.028;
+        finaleScanBoost *= 0.96;
+
+        const groundY = cHeight - 24;
+        const scanX = ((time * 0.045) % (cWidth + 90)) - 45;
+
+        // 1. Retícula BIM tenue de fondo
+        cCtx.strokeStyle = 'rgba(250, 250, 250, 0.035)';
+        cCtx.lineWidth = 0.7;
+        const step = 18;
+        for (let x = 0; x < cWidth; x += step) {
+          cCtx.beginPath(); cCtx.moveTo(x, 0); cCtx.lineTo(x, groundY); cCtx.stroke();
+        }
+        for (let y = 12; y < groundY; y += step) {
+          cCtx.beginPath(); cCtx.moveTo(0, y); cCtx.lineTo(cWidth, y); cCtx.stroke();
+        }
+
+        // 2. Obra: Grúa torre animada (izquierda)
+        const craneX = cWidth * 0.14;
+        const craneTop = 18;
+        const jibLeft = craneX - cWidth * 0.08;
+        const jibRight = craneX + cWidth * 0.16;
+
+        // Mástil en celosía
+        cCtx.strokeStyle = 'rgba(229, 193, 88, 0.65)';
+        cCtx.lineWidth = 1.1;
+        cCtx.strokeRect(craneX - 3, craneTop, 6, groundY - craneTop);
+        for (let y = craneTop + 6; y < groundY - 4; y += 9) {
+          cCtx.beginPath();
+          cCtx.moveTo(craneX - 3, y); cCtx.lineTo(craneX + 3, y + 6);
+          cCtx.moveTo(craneX + 3, y); cCtx.lineTo(craneX - 3, y + 6);
+          cCtx.stroke();
+        }
+        // Pluma y tirantes
+        cCtx.beginPath();
+        cCtx.moveTo(jibLeft, craneTop + 6); cCtx.lineTo(jibRight, craneTop + 6);
+        cCtx.moveTo(craneX, craneTop - 6); cCtx.lineTo(jibLeft + 4, craneTop + 6);
+        cCtx.moveTo(craneX, craneTop - 6); cCtx.lineTo(jibRight - 8, craneTop + 6);
+        cCtx.stroke();
+
+        // Luz roja de baliza en la cúspide
+        const beacon = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 0.008));
+        cCtx.fillStyle = `rgba(168, 23, 34, ${beacon.toFixed(2)})`;
+        cCtx.beginPath();
+        cCtx.arc(craneX, craneTop - 7, 2.3, 0, Math.PI * 2);
+        cCtx.fill();
+
+        // Carro móvil + gancho oscilando
+        const trolleyT = 0.5 + 0.42 * Math.sin(time * 0.0011);
+        const trolleyX = craneX + 10 + (jibRight - craneX - 18) * trolleyT;
+        const swing = Math.sin(time * 0.0028) * 3.5;
+        const hookY = craneTop + 28 + Math.sin(time * 0.0016) * 7;
+
+        cCtx.strokeStyle = 'rgba(250, 250, 250, 0.55)';
+        cCtx.lineWidth = 0.9;
+        cCtx.beginPath();
+        cCtx.moveTo(trolleyX, craneTop + 6);
+        cCtx.lineTo(trolleyX + swing, hookY);
+        cCtx.stroke();
+        cCtx.fillStyle = '#A81722';
+        cCtx.fillRect(trolleyX + swing - 5, hookY, 10, 4.5);
+
+        // 3. Edificios modernos + bloque en construcción con malla BIM (centro-izquierda)
+        const bSpecs = [
+          { x: cWidth * 0.25, w: cWidth * 0.085, h: 46, bim: true },
+          { x: cWidth * 0.35, w: cWidth * 0.11, h: 66, bim: false },
+          { x: cWidth * 0.475, w: cWidth * 0.085, h: 52, bim: false }
+        ];
+
+        bSpecs.forEach((b, bIdx) => {
+          const by = groundY - b.h;
+          const nearScan = Math.max(0, 1 - Math.abs((b.x + b.w * 0.5) - scanX) / 48);
+
+          if (b.bim) {
+            // Estructura en pórtico (vigas y columnas BIM)
+            cCtx.strokeStyle = `rgba(120, 220, 255, ${(0.35 + nearScan * 0.55).toFixed(2)})`;
+            cCtx.lineWidth = 0.95;
+            cCtx.strokeRect(b.x, by, b.w, b.h);
+            for (let fy = by + 11; fy < groundY; fy += 11) {
+              cCtx.beginPath(); cCtx.moveTo(b.x, fy); cCtx.lineTo(b.x + b.w, fy); cCtx.stroke();
+            }
+            cCtx.beginPath();
+            cCtx.moveTo(b.x + b.w * 0.5, by); cCtx.lineTo(b.x + b.w * 0.5, groundY);
+            cCtx.stroke();
+          } else {
+            cCtx.fillStyle = 'rgba(14, 14, 20, 0.92)';
+            cCtx.fillRect(b.x, by, b.w, b.h);
+            cCtx.strokeStyle = nearScan > 0.3
+              ? `rgba(120, 220, 255, ${(0.3 + nearScan * 0.65).toFixed(2)})`
+              : 'rgba(250, 250, 250, 0.18)';
+            cCtx.lineWidth = 1;
+            cCtx.strokeRect(b.x, by, b.w, b.h);
+
+            // Ventanas vivas
+            const cols = 3;
+            const rows = Math.floor(b.h / 10);
+            const pad = 4;
+            const cw = (b.w - pad * 2) / cols;
+            for (let r = 0; r < rows; r++) {
+              for (let c = 0; c < cols; c++) {
+                const wGlow = 0.5 + 0.5 * Math.sin(time * 0.0018 + bIdx * 3 + r * 1.7 + c * 2.3);
+                if (wGlow > 0.45) {
+                  cCtx.fillStyle = nearScan > 0.4
+                    ? 'rgba(120, 220, 255, 0.7)'
+                    : `rgba(229, 193, 88, ${((wGlow - 0.45) * 1.4).toFixed(2)})`;
+                  cCtx.fillRect(b.x + pad + c * cw + 1, by + 5 + r * 9, Math.max(2, cw - 3), 4);
+                }
+              }
+            }
+          }
+        });
+
+        // 4. Puente atirantado (derecha)
+        const bStart = cWidth * 0.58;
+        const bEnd = cWidth * 0.96;
+        const deckY = groundY - 12;
+        const tower1 = cWidth * 0.70;
+        const tower2 = cWidth * 0.86;
+        const tTop = groundY - 56;
+
+        // Pilares
+        cCtx.strokeStyle = 'rgba(250, 250, 250, 0.45)';
+        cCtx.lineWidth = 1.6;
+        cCtx.beginPath();
+        cCtx.moveTo(tower1, tTop); cCtx.lineTo(tower1, groundY);
+        cCtx.moveTo(tower2, tTop + 4); cCtx.lineTo(tower2, groundY);
+        cCtx.stroke();
+
+        // Tirantes y pulsos
+        const finaleCables = [
+          [tower1, tTop + 5, cWidth * 0.60, deckY],
+          [tower1, tTop + 5, cWidth * 0.645, deckY],
+          [tower1, tTop + 5, cWidth * 0.755, deckY],
+          [tower1, tTop + 5, cWidth * 0.785, deckY],
+          [tower2, tTop + 9, cWidth * 0.79, deckY],
+          [tower2, tTop + 9, cWidth * 0.825, deckY],
+          [tower2, tTop + 9, cWidth * 0.91, deckY],
+          [tower2, tTop + 9, cWidth * 0.945, deckY]
+        ];
+        cCtx.strokeStyle = 'rgba(168, 23, 34, 0.42)';
+        cCtx.lineWidth = 0.85;
+        finaleCables.forEach(([x1, y1, x2, y2], idx) => {
+          cCtx.beginPath(); cCtx.moveTo(x1, y1); cCtx.lineTo(x2, y2); cCtx.stroke();
+          const pt = (time * 0.00065 + idx * 0.13) % 1;
+          cCtx.fillStyle = idx % 2 === 0 ? 'rgba(229, 193, 88, 0.8)' : 'rgba(120, 220, 255, 0.75)';
+          cCtx.beginPath();
+          cCtx.arc(x1 + (x2 - x1) * pt, y1 + (y2 - y1) * pt, 1.3, 0, Math.PI * 2);
+          cCtx.fill();
+        });
+
+        // Tablero del puente
+        cCtx.strokeStyle = '#A81722';
+        cCtx.lineWidth = 1.8;
+        cCtx.beginPath();
+        cCtx.moveTo(bStart, deckY); cCtx.lineTo(bEnd, deckY);
+        cCtx.stroke();
+
+        // 5. Escáner láser BIM barriendo toda la escena horizontalmente
+        const beamGrad = cCtx.createLinearGradient(scanX - 24, 0, scanX + 12, 0);
+        beamGrad.addColorStop(0, 'rgba(120, 220, 255, 0)');
+        beamGrad.addColorStop(0.75, `rgba(120, 220, 255, ${(0.22 + finaleScanBoost * 0.25).toFixed(2)})`);
+        beamGrad.addColorStop(1, 'rgba(120, 220, 255, 0)');
+        cCtx.fillStyle = beamGrad;
+        cCtx.fillRect(scanX - 24, 0, 36, groundY);
+
+        cCtx.strokeStyle = `rgba(120, 220, 255, ${(0.55 + finaleScanBoost * 0.4).toFixed(2)})`;
+        cCtx.lineWidth = 1.1;
+        cCtx.beginPath();
+        cCtx.moveTo(scanX, 4); cCtx.lineTo(scanX, groundY);
+        cCtx.stroke();
+
+        // 6. Onda sísmica viva en el subsuelo inferior
+        const subMid = groundY + 12;
+        const sGrad = cCtx.createLinearGradient(0, 0, cWidth, 0);
+        sGrad.addColorStop(0, 'rgba(139, 17, 26, 0.15)');
+        sGrad.addColorStop(0.3, '#8B111A');
+        sGrad.addColorStop(0.55, '#E5C158');
+        sGrad.addColorStop(0.8, '#A81722');
+        sGrad.addColorStop(1, 'rgba(139, 17, 26, 0.15)');
+
+        cCtx.beginPath();
+        for (let x = 0; x <= cWidth; x += 2) {
+          const n = x / cWidth;
+          const env = Math.sin(n * Math.PI);
+          const w =
+            Math.sin(x * 0.08 - time * 0.0065) * 0.55 +
+            Math.sin(x * 0.21 + time * 0.011) * 0.3 +
+            Math.cos(x * 0.37 - time * 0.008) * 0.15;
+          const y = subMid + w * env * 8.5 * finaleSeismic;
+          if (x === 0) cCtx.moveTo(x, y);
+          else cCtx.lineTo(x, y);
+        }
+        cCtx.strokeStyle = sGrad;
+        cCtx.lineWidth = 1.35;
+        cCtx.stroke();
+      }
+
+      function resizeSeismicCanvas() {
+        const rect = seismicCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        sWidth = rect.width;
+        sHeight = rect.height;
+        seismicCanvas.width = Math.floor(sWidth * dpr);
+        seismicCanvas.height = Math.floor(sHeight * dpr);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderSeismicWave() {
+        sCtx.clearRect(0, 0, sWidth, sHeight);
+        seismicPhase += 0.09 + seismicEnergy * 0.08;
+        seismicEnergy += (0.18 - seismicEnergy) * 0.035;
+
+        const midY = sHeight * 0.5;
+        const grad = sCtx.createLinearGradient(0, 0, sWidth, 0);
+        grad.addColorStop(0, 'rgba(139, 17, 26, 0.05)');
+        grad.addColorStop(0.28, '#8B111A');
+        grad.addColorStop(0.5, '#E5C158');
+        grad.addColorStop(0.72, '#A81722');
+        grad.addColorStop(1, 'rgba(139, 17, 26, 0.05)');
+
+        sCtx.beginPath();
+        for (let x = 0; x <= sWidth; x += 2) {
+          const norm = x / sWidth;
+          const env = Math.exp(-Math.pow((norm - 0.5) * 5.2, 2));
+          const wave =
+            Math.sin(x * 0.09 - seismicPhase) * 0.55 +
+            Math.sin(x * 0.23 + seismicPhase * 1.4) * 0.3 +
+            Math.cos(x * 0.41 - seismicPhase * 0.7) * 0.15;
+          const y = midY + wave * env * (sHeight * 0.42) * seismicEnergy;
+          if (x === 0) sCtx.moveTo(x, y);
+          else sCtx.lineTo(x, y);
+        }
+        sCtx.strokeStyle = grad;
+        sCtx.lineWidth = 1.45;
+        sCtx.lineCap = 'round';
+        sCtx.stroke();
+      }
+
+      // Modos de iluminación (0: Brillo Navideño, 1: Onda Ascendente, 2: Latido Cálido, 3: Vista BIM)
+      const modeNames = [
+        '✨ Brillo Navideño',
+        '🌊 Onda Ascendente',
+        '❤️ Latido Cálido',
+        '📐 Vista BIM'
+      ];
+      let lightMode = 0;
+
+      // Cámara y física interactiva
+      let rotY = 0;
+      let velY = 0.006;
+      const baseVelY = 0.006;
+      let pulseScale = 1.0;
+      let pulseVel = 0;
+      let waveActive = false;
+      let waveY = 140;
+
+      // Posición proyectada actual de la estrella para detectar clics/taps
+      let starScreenPos = { x: 180, y: 60, r: 28 };
+
+      // Geometría del árbol y fondo animado
+      const particles = [];
+      const snowFlakes = [];
+      const burstSparks = [];
+      const bgStars = [];
+      const buildings = [];
+      let shootingStar = null;
+      let nextShootingStarTime = 2400;
+      const bimRings = [];
+      const bimRibs = 12;
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        stageToast.textContent = msg;
+        stageToast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          stageToast.classList.remove('show');
+        }, 1800);
+      }
+
+      // Construye estrellas del cielo y silueta animada de edificios modernos
+      function buildBackgroundScene() {
+        bgStars.length = 0;
+        for (let i = 0; i < 42; i++) {
+          bgStars.push({
+            rx: Math.random(),
+            ry: Math.random() * 0.62,
+            size: 0.6 + Math.random() * 1.3,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.002 + Math.random() * 0.004
+          });
+        }
+
+        // Edificios modernos a izquierda y derecha (en coordenadas relativas 0..1)
+        buildings.length = 0;
+        const specs = [
+          { rx: 0.02, rw: 0.06, rh: 0.14 },
+          { rx: 0.09, rw: 0.07, rh: 0.21 },
+          { rx: 0.17, rw: 0.05, rh: 0.12 },
+          { rx: 0.78, rw: 0.055, rh: 0.15 },
+          { rx: 0.845, rw: 0.075, rh: 0.23 },
+          { rx: 0.93, rw: 0.05, rh: 0.13 }
+        ];
+
+        specs.forEach((b) => {
+          const wins = [];
+          const cols = 3;
+          const rows = Math.max(3, Math.floor(b.rh * 36));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (Math.random() > 0.28) {
+                wins.push({
+                  c,
+                  r,
+                  cols,
+                  rows,
+                  warm: Math.random() > 0.35,
+                  phase: Math.random() * Math.PI * 2,
+                  speed: 0.0008 + Math.random() * 0.0022
+                });
+              }
+            }
+          }
+          buildings.push({ ...b, wins });
+        });
+      }
+
+      // Dibuja cielo estrellado, estrella fugaz, edificios con ventanas parpadeantes y puente atirantado con pulsos de luz
+      function renderAnimatedBackdrop(time) {
+        // 1. Estrellas parpadeantes
+        for (let i = 0; i < bgStars.length; i++) {
+          const st = bgStars[i];
+          const alpha = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(time * st.speed + st.phase));
+          ctx.fillStyle = `rgba(250, 250, 250, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(st.rx * width, st.ry * height, st.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Estrella fugaz ocasional
+        if (!shootingStar && time > nextShootingStarTime) {
+          shootingStar = {
+            x: width * (0.1 + Math.random() * 0.5),
+            y: height * (0.06 + Math.random() * 0.18),
+            vx: 5.5 + Math.random() * 2.5,
+            vy: 1.6 + Math.random() * 1.2,
+            life: 1.0
+          };
+          nextShootingStarTime = time + 5500 + Math.random() * 5500;
+        }
+        if (shootingStar) {
+          const s = shootingStar;
+          const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 8, s.y - s.vy * 8);
+          grad.addColorStop(0, `rgba(250, 250, 250, ${s.life})`);
+          grad.addColorStop(0.4, `rgba(229, 193, 88, ${s.life * 0.65})`);
+          grad.addColorStop(1, 'rgba(229, 193, 88, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x - s.vx * 8, s.y - s.vy * 8);
+          ctx.stroke();
+
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life -= 0.028;
+          if (s.life <= 0) shootingStar = null;
+        }
+
+        // 3. Puente atirantado minimalista con pulsos de luz
+        const deckY = height - 16;
+        const p1X = width * 0.34;
+        const p2X = width * 0.66;
+        const p1Top = height - 72;
+        const p2Top = height - 66;
+        const bridgeLeft = width * 0.21;
+        const bridgeRight = width * 0.79;
+
+        // Tablero y torres
+        ctx.strokeStyle = lightMode === 3 ? 'rgba(120, 220, 255, 0.28)' : 'rgba(250, 250, 250, 0.14)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(p1X, p1Top); ctx.lineTo(p1X, height);
+        ctx.moveTo(p2X, p2Top); ctx.lineTo(p2X, height);
+        ctx.stroke();
+
+        // Tirantes
+        const cables = [
+          [p1X, p1Top + 6, width * 0.23, deckY],
+          [p1X, p1Top + 6, width * 0.28, deckY],
+          [p1X, p1Top + 6, width * 0.40, deckY],
+          [p1X, p1Top + 6, width * 0.46, deckY],
+          [p2X, p2Top + 6, width * 0.54, deckY],
+          [p2X, p2Top + 6, width * 0.60, deckY],
+          [p2X, p2Top + 6, width * 0.72, deckY],
+          [p2X, p2Top + 6, width * 0.77, deckY]
+        ];
+
+        ctx.strokeStyle = lightMode === 3 ? 'rgba(168, 23, 34, 0.32)' : 'rgba(250, 250, 250, 0.11)';
+        ctx.lineWidth = 0.85;
+        cables.forEach(([x1, y1, x2, y2], idx) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          // Pulso luminoso viajando por los tirantes
+          const t = ((time * 0.00055 + idx * 0.14) % 1);
+          const px = x1 + (x2 - x1) * t;
+          const py = y1 + (y2 - y1) * t;
+          ctx.fillStyle = idx % 2 === 0 ? 'rgba(229, 193, 88, 0.65)' : 'rgba(168, 23, 34, 0.75)';
+          ctx.beginPath();
+          ctx.arc(px, py, 1.35, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Tablero principal + pulso fluido
+        ctx.strokeStyle = 'rgba(168, 23, 34, 0.42)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(bridgeLeft, deckY);
+        ctx.lineTo(bridgeRight, deckY);
+        ctx.stroke();
+
+        const deckPulseT = (time * 0.00035) % 1;
+        const deckPulseX = bridgeLeft + (bridgeRight - bridgeLeft) * deckPulseT;
+        const deckGrad = ctx.createRadialGradient(deckPulseX, deckY, 0.5, deckPulseX, deckY, 18);
+        deckGrad.addColorStop(0, 'rgba(229, 193, 88, 0.85)');
+        deckGrad.addColorStop(1, 'rgba(229, 193, 88, 0)');
+        ctx.fillStyle = deckGrad;
+        ctx.beginPath();
+        ctx.arc(deckPulseX, deckY, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Silueta de edificios modernos con ventanas iluminándose suavemente
+        buildings.forEach((b) => {
+          const bx = b.rx * width;
+          const bw = b.rw * width;
+          const bh = b.rh * height;
+          const by = height - bh;
+
+          ctx.fillStyle = 'rgba(11, 11, 13, 0.78)';
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = lightMode === 3 ? 'rgba(120, 220, 255, 0.22)' : 'rgba(250, 250, 250, 0.12)';
+          ctx.lineWidth = 0.9;
+          ctx.strokeRect(bx, by, bw, bh);
+
+          const padX = bw * 0.18;
+          const padY = 6;
+          const cellW = (bw - padX * 2) / (b.wins[0]?.cols || 3);
+          const cellH = (bh - padY * 2) / (b.wins[0]?.rows || 4);
+
+          b.wins.forEach((w) => {
+            const glow = 0.5 + 0.5 * Math.sin(time * w.speed + w.phase);
+            if (glow > 0.42) {
+              const alpha = (glow - 0.42) * 1.15;
+              ctx.fillStyle = w.warm
+                ? `rgba(229, 193, 88, ${(alpha * 0.75).toFixed(2)})`
+                : `rgba(250, 250, 250, ${(alpha * 0.55).toFixed(2)})`;
+              ctx.fillRect(
+                bx + padX + w.c * cellW + 1,
+                by + padY + w.r * cellH + 1,
+                Math.max(1.8, cellW - 3),
+                Math.max(1.8, cellH - 3)
+              );
+            }
+          });
+        });
+      }
+
+      function buildTree() {
+        particles.length = 0;
+        bimRings.length = 0;
+
+        const treeH = 265;
+        const baseY = 122;
+
+        // Tronco
+        for (let i = 0; i < 65; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 8 + Math.random() * 10;
+          const y = baseY + Math.random() * 28;
+          particles.push({
+            x: Math.cos(a) * r,
+            y,
+            z: Math.sin(a) * r,
+            size: 1.7 + Math.random() * 1.1,
+            color: '#4A2E20',
+            type: 'trunk',
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Hojas de pino en capas realistas
+        const tiers = 7;
+        for (let i = 0; i < 1050; i++) {
+          const hNorm = Math.random();
+          const y = baseY - hNorm * treeH;
+          const tierWave = (hNorm * tiers) % 1;
+          const maxR = (1 - hNorm * 0.94) * 108 * (0.72 + 0.32 * (1 - tierWave));
+          const r = maxR * (0.32 + 0.68 * Math.sqrt(Math.random()));
+          const a = Math.random() * Math.PI * 2;
+
+          const s = Math.random();
+          let color = '#138A63';
+          if (s < 0.35) color = '#0B6347';
+          else if (s < 0.7) color = '#0F7A57';
+          else if (s > 0.9) color = '#29A87E';
+
+          particles.push({
+            x: Math.cos(a) * r,
+            y,
+            z: Math.sin(a) * r,
+            size: 1.4 + Math.random() * 1.7,
+            color,
+            type: 'leaf',
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Guirnaldas espirales (granate MANCONS, blanco y dorado champagne)
+        const turns = 5.2;
+        const garlandCount = 220;
+        for (let i = 0; i < garlandCount; i++) {
+          const t = i / garlandCount;
+          const y = baseY - 8 - t * (treeH - 12);
+          const r = (1 - t * 0.94) * 108 + 3;
+          const a = t * Math.PI * 2 * turns;
+          const mod = i % 3;
+          const color = mod === 0 ? '#E5C158' : mod === 1 ? '#A81722' : '#FAFAFA';
+
+          particles.push({
+            x: Math.cos(a) * r,
+            y,
+            z: Math.sin(a) * r,
+            size: mod === 0 ? 2.2 : 2.0,
+            color,
+            type: 'garland',
+            phase: i * 0.28
+          });
+        }
+
+        // Esferas navideñas 3D (granate, blanco limpio, dorado champagne)
+        const orbColors = ['#A81722', '#FAFAFA', '#E5C158', '#8B111A'];
+        for (let i = 0; i < 56; i++) {
+          const t = 0.06 + Math.random() * 0.85;
+          const y = baseY - t * treeH;
+          const r = (1 - t * 0.92) * 105;
+          const a = Math.random() * Math.PI * 2;
+          particles.push({
+            x: Math.cos(a) * r,
+            y,
+            z: Math.sin(a) * r,
+            size: 3.8 + Math.random() * 2.0,
+            color: orbColors[i % orbColors.length],
+            type: 'ornament',
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Malla estructural para Vista BIM
+        const levels = 8;
+        for (let l = 0; l <= levels; l++) {
+          const t = l / levels;
+          const y = baseY - t * treeH;
+          const r = Math.max(3, (1 - t) * 108);
+          const pts = [];
+          for (let s = 0; s < bimRibs; s++) {
+            const ang = (s / bimRibs) * Math.PI * 2;
+            pts.push({ x: Math.cos(ang) * r, y, z: Math.sin(ang) * r });
+          }
+          bimRings.push({ y, r, pts });
+        }
+      }
+
+      function buildSnow() {
+        snowFlakes.length = 0;
+        for (let i = 0; i < 95; i++) {
+          snowFlakes.push({
+            x: (Math.random() - 0.5) * 460,
+            y: (Math.random() - 0.5) * 420,
+            z: (Math.random() - 0.5) * 240,
+            vy: 0.4 + Math.random() * 0.75,
+            vx: (Math.random() - 0.5) * 0.25,
+            size: 1.0 + Math.random() * 1.8
+          });
+        }
+      }
+
+      function project(x, y, z) {
+        const sx = x * pulseScale;
+        const sy = y * pulseScale;
+        const sz = z * pulseScale;
+
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const x1 = sx * cosY - sz * sinY;
+        const z1 = sx * sinY + sz * cosY;
+
+        const tiltX = 0.1;
+        const cosX = Math.cos(tiltX);
+        const sinX = Math.sin(tiltX);
+        const y2 = sy * cosX - z1 * sinX;
+        const z2 = sy * sinX + z1 * cosX;
+
+        const fov = Math.min(width, height) * 1.18;
+        const dist = 460;
+        const scale = fov / (dist + z2);
+
+        return {
+          x: width * 0.5 + x1 * scale,
+          y: height * 0.53 + y2 * scale,
+          scale,
+          z: z2
+        };
+      }
+
+      // Chispas 2D/3D al tocar el árbol o la estrella
+      function spawnRadialSparks(screenX, screenY, count, palette) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 3.8;
+          burstSparks.push({
+            x: screenX,
+            y: screenY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            life: 1.0,
+            decay: 0.018 + Math.random() * 0.016,
+            size: 1.6 + Math.random() * 2.4,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function triggerTreeBurst(tapX, tapY, silent) {
+        const palette = lightMode === 3
+          ? ['#FAFAFA', '#A81722', '#78DCFF']
+          : ['#E5C158', '#FAFAFA', '#A81722', '#29A87E'];
+        spawnRadialSparks(tapX, tapY, 36, palette);
+        waveActive = true;
+        waveY = 130;
+        pulseVel = 0.032; // Pulso elástico
+        velY += (velY >= 0 ? 0.045 : -0.045); // Impulso de giro
+        triggerSeismicImpulse(1.1);
+        if (!silent) playChime(880 + Math.random() * 220);
+      }
+
+      function launchFirework(fx, fy) {
+        spawnRadialSparks(fx, fy, 32, ['#E5C158', '#FAFAFA', '#A81722']);
+      }
+
+      function triggerStarAction() {
+        lightMode = (lightMode + 1) % 4;
+        btnBim.classList.toggle('is-active', lightMode === 3);
+        bimLabel.textContent = lightMode === 3 ? 'Navidad' : 'Vista BIM';
+        showToast(modeNames[lightMode]);
+        spawnRadialSparks(starScreenPos.x, starScreenPos.y, 46, ['#E5C158', '#FAFAFA', '#A81722']);
+        launchFirework(width * 0.24, height * 0.22);
+        launchFirework(width * 0.76, height * 0.20);
+        pulseVel = 0.038;
+        waveActive = true;
+        waveY = 130;
+        triggerSeismicImpulse(1.45);
+        playChime(1174.66);
+      }
+
+      function drawStar(time) {
+        const p = project(0, -150, 0);
+        starScreenPos = { x: p.x, y: p.y, r: 30 };
+
+        const pulse = 1 + Math.sin(time * 0.005) * 0.14;
+        const outerR = 14 * p.scale * pulse;
+        const innerR = 5.8 * p.scale * pulse;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+
+        const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, outerR * 2.6);
+        if (lightMode === 3) {
+          grad.addColorStop(0, 'rgba(250, 250, 250, 0.95)');
+          grad.addColorStop(0.4, 'rgba(168, 23, 34, 0.5)');
+          grad.addColorStop(1, 'rgba(168, 23, 34, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(255, 252, 240, 0.95)');
+          grad.addColorStop(0.4, 'rgba(232, 200, 130, 0.5)');
+          grad.addColorStop(1, 'rgba(232, 200, 130, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, outerR * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          const sx = Math.cos(a) * r;
+          const sy = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#FAFAFA';
+        ctx.fill();
+        ctx.strokeStyle = lightMode === 3 ? '#A81722' : '#E8C882';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderBimWireframe(time) {
+        // Ejes y cotas discretas estilo BIM en granate, blanco y cian tenue
+        const origin = project(0, 125, 0);
+        const axX = project(130, 125, 0);
+        const axY = project(0, -172, 0);
+        const axZ = project(0, 125, 130);
+
+        ctx.lineWidth = 1;
+        ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
+
+        ctx.strokeStyle = 'rgba(168, 23, 34, 0.75)';
+        ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(axX.x, axX.y); ctx.stroke();
+        ctx.fillStyle = '#A81722'; ctx.fillText('X', axX.x + 4, axX.y + 3);
+
+        ctx.strokeStyle = 'rgba(120, 220, 255, 0.35)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(axY.x, axY.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#78DCFF'; ctx.fillText('Z', axY.x + 4, axY.y + 3);
+
+        ctx.strokeStyle = 'rgba(250, 250, 250, 0.45)';
+        ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(axZ.x, axZ.y); ctx.stroke();
+        ctx.fillStyle = '#A8A8B3'; ctx.fillText('Y', axZ.x + 4, axZ.y + 3);
+
+        // Escaneo láser vertical continuo subiendo y bajando
+        const scanNorm = 0.5 + 0.5 * Math.sin(time * 0.0022);
+        const scanWorldY = 122 - scanNorm * 265;
+        const scanLeft = project(-125, scanWorldY, 0);
+        const scanRight = project(125, scanWorldY, 0);
+        const scanGrad = ctx.createLinearGradient(scanLeft.x, scanLeft.y, scanRight.x, scanRight.y);
+        scanGrad.addColorStop(0, 'rgba(120, 220, 255, 0)');
+        scanGrad.addColorStop(0.5, 'rgba(120, 220, 255, 0.75)');
+        scanGrad.addColorStop(1, 'rgba(120, 220, 255, 0)');
+        ctx.strokeStyle = scanGrad;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(scanLeft.x, scanLeft.y);
+        ctx.lineTo(scanRight.x, scanRight.y);
+        ctx.stroke();
+
+        // Línea de cota lateral flotante sutil
+        const dimTop = project(122, -143, 0);
+        const dimBot = project(122, 122, 0);
+        ctx.strokeStyle = 'rgba(250, 250, 250, 0.22)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(dimTop.x, dimTop.y);
+        ctx.lineTo(dimBot.x, dimBot.y);
+        ctx.moveTo(dimTop.x - 4, dimTop.y); ctx.lineTo(dimTop.x + 4, dimTop.y);
+        ctx.moveTo(dimBot.x - 4, dimBot.y); ctx.lineTo(dimBot.x + 4, dimBot.y);
+        ctx.stroke();
+
+        const projRings = bimRings.map((ring) => ring.pts.map((pt) => project(pt.x, pt.y, pt.z)));
+
+        // Anillos horizontales
+        projRings.forEach((ring, idx) => {
+          ctx.beginPath();
+          ring.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.closePath();
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(250, 250, 250, 0.36)' : 'rgba(168, 23, 34, 0.62)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Costillas y diagonales
+        for (let l = 0; l < projRings.length - 1; l++) {
+          const curr = projRings[l];
+          const next = projRings[l + 1];
+          for (let s = 0; s < bimRibs; s++) {
+            const sNext = (s + 1) % bimRibs;
+            ctx.beginPath();
+            ctx.moveTo(curr[s].x, curr[s].y);
+            ctx.lineTo(next[s].x, next[s].y);
+            ctx.strokeStyle = 'rgba(120, 220, 255, 0.24)';
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(curr[s].x, curr[s].y);
+            ctx.lineTo(next[sNext].x, next[sNext].y);
+            ctx.strokeStyle = 'rgba(168, 23, 34, 0.32)';
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        // Nodos iluminados al paso del escáner láser o de la onda táctil
+        projRings.forEach((ring, lIdx) => {
+          const ringY = bimRings[lIdx].y;
+          const scanBoost = Math.max(0, 1 - Math.abs(ringY - scanWorldY) / 36);
+          const waveBoost = waveActive ? Math.max(0, 1 - Math.abs(ringY - waveY) / 42) : 0;
+          const boost = Math.max(scanBoost, waveBoost);
+          ring.forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, (1.7 + boost * 2.5) * p.scale, 0, Math.PI * 2);
+            ctx.fillStyle = boost > 0.4 ? '#78DCFF' : '#FAFAFA';
+            ctx.fill();
+          });
+        });
+
+        drawStar(time);
+      }
+
+      function renderFestiveTree(time) {
+        // Nieve con profundidad
+        ctx.fillStyle = 'rgba(250, 250, 250, 0.62)';
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const s = snowFlakes[i];
+          s.y += s.vy;
+          s.x += s.vx + Math.sin(time * 0.0012 + i) * 0.2;
+          if (s.y > 210) {
+            s.y = -210;
+            s.x = (Math.random() - 0.5) * 460;
+          }
+          const p = project(s.x, s.y, s.z);
+          if (p.scale > 0) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, s.size * p.scale * 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Lluvia suave de destellos en modo "Latido Cálido"
+        if (lightMode === 2 && Math.random() < 0.22) {
+          burstSparks.push({
+            x: width * (0.25 + Math.random() * 0.5),
+            y: height * (0.2 + Math.random() * 0.55),
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: -0.5 - Math.random() * 0.8,
+            life: 0.9,
+            decay: 0.022,
+            size: 1.4 + Math.random() * 1.4,
+            color: Math.random() > 0.4 ? '#E5C158' : '#A81722'
+          });
+        }
+
+        // Proyectar y ordenar por Z
+        const projected = [];
+        for (let i = 0; i < particles.length; i++) {
+          const pt = particles[i];
+          const p = project(pt.x, pt.y, pt.z);
+          projected.push({
+            x: p.x,
+            y: p.y,
+            z: p.z,
+            origY: pt.y,
+            scale: p.scale,
+            size: pt.size,
+            color: pt.color,
+            type: pt.type,
+            phase: pt.phase
+          });
+        }
+        projected.sort((a, b) => b.z - a.z);
+
+        const globalPulse = lightMode === 2 ? 0.72 + 0.28 * Math.sin(time * 0.005) : 1;
+
+        for (let i = 0; i < projected.length; i++) {
+          const p = projected[i];
+          if (p.scale <= 0) continue;
+
+          // Onda ascendente (por modo 1 o por toque interactivo)
+          let waveGlow = 0;
+          if (waveActive) {
+            waveGlow = Math.max(0, 1 - Math.abs(p.origY - waveY) / 38);
+          } else if (lightMode === 1) {
+            const autoWaveY = 130 - ((time * 0.09) % 300);
+            waveGlow = Math.max(0, 1 - Math.abs(p.origY - autoWaveY) / 45);
+          }
+
+          const r = p.size * p.scale * (1 + waveGlow * 0.55);
+
+          if (p.type === 'ornament') {
+            ctx.globalAlpha = globalPulse;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = waveGlow > 0.5 ? '#E8C882' : p.color;
+            ctx.fill();
+
+            // Brillo especular
+            ctx.beginPath();
+            ctx.arc(p.x - r * 0.3, p.y - r * 0.3, r * 0.32, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          } else if (p.type === 'garland') {
+            const twinkle = (0.62 + 0.38 * Math.sin(time * 0.006 + p.phase)) * globalPulse;
+            ctx.globalAlpha = Math.min(1, twinkle + waveGlow * 0.4);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r * 1.1, 0, Math.PI * 2);
+            ctx.fillStyle = waveGlow > 0.45 ? '#FAFAFA' : p.color;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = waveGlow > 0.55 ? '#E8C882' : p.color;
+            ctx.fill();
+          }
+        }
+
+        drawStar(time);
+      }
+
+      function renderBurstSparks() {
+        for (let i = burstSparks.length - 1; i >= 0; i--) {
+          const sp = burstSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.06;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) {
+            burstSparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. INTERACCIONES TÁCTILES Y DE MOUSE (TOCAR ÁRBOL / ESTRELLA / GIRAR)
+       * ------------------------------------------------------------------- */
+      let pointerDown = false;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let totalMove = 0;
+      let isHorizontalDrag = false;
+      let hintHidden = false;
+
+      function hideHintOnce() {
+        if (!hintHidden) {
+          hintHidden = true;
+          setTimeout(() => {
+            microHint.style.opacity = '0.45';
+          }, 1200);
+        }
+      }
+
+      function handleTapAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        hideHintOnce();
+
+        // ¿Tocó la estrella superior?
+        const dxStar = x - starScreenPos.x;
+        const dyStar = y - starScreenPos.y;
+        if (Math.hypot(dxStar, dyStar) <= starScreenPos.r) {
+          triggerStarAction();
+        } else {
+          triggerTreeBurst(x, y, false);
+        }
+      }
+
+      // Mouse
+      canvas.addEventListener('mousedown', (e) => {
+        pointerDown = true;
+        startX = lastX = e.clientX;
+        startY = e.clientY;
+        totalMove = 0;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!pointerDown) return;
+        const dx = e.clientX - lastX;
+        totalMove += Math.abs(dx);
+        rotY += dx * 0.011;
+        velY = dx * 0.0028;
+        lastX = e.clientX;
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        if (totalMove < 8) {
+          handleTapAt(e.clientX, e.clientY);
+        }
+      });
+
+      // Touch (respetando el scroll vertical de la carta)
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        pointerDown = true;
+        isHorizontalDrag = false;
+        startX = lastX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        totalMove = 0;
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!pointerDown || e.touches.length !== 1) return;
+        const cx = e.touches[0].clientX;
+        const cy = e.touches[0].clientY;
+        const dxTotal = Math.abs(cx - startX);
+        const dyTotal = Math.abs(cy - startY);
+
+        if (!isHorizontalDrag && dxTotal > 8 && dxTotal > dyTotal) {
+          isHorizontalDrag = true;
+        }
+
+        if (isHorizontalDrag) {
+          e.preventDefault();
+          const dx = cx - lastX;
+          totalMove += Math.abs(dx);
+          rotY += dx * 0.012;
+          velY = dx * 0.003;
+          lastX = cx;
+          hideHintOnce();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', (e) => {
+        if (!pointerDown) return;
+        pointerDown = false;
+        if (!isHorizontalDrag && totalMove < 10 && e.changedTouches.length > 0) {
+          handleTapAt(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }
+      });
+
+      // Botones compactos bajo el árbol
+      btnWish.addEventListener('click', () => {
+        triggerTreeBurst(width * 0.5, height * 0.45, false);
+        launchFirework(width * 0.25, height * 0.24);
+        launchFirework(width * 0.75, height * 0.22);
+        showToast('✨ ¡Feliz Navidad 2026!');
+      });
+
+      btnBim.addEventListener('click', () => {
+        lightMode = lightMode === 3 ? 0 : 3;
+        btnBim.classList.toggle('is-active', lightMode === 3);
+        bimLabel.textContent = lightMode === 3 ? 'Navidad' : 'Vista BIM';
+        showToast(modeNames[lightMode]);
+        pulseVel = 0.025;
+        triggerSeismicImpulse(0.95);
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. BUCLE PRINCIPAL DE ANIMACIÓN (60 FPS)
+       * ------------------------------------------------------------------- */
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Fondo animado: estrellas, estrella fugaz, puente con pulsos y edificios con ventanas vivas
+        renderAnimatedBackdrop(time);
+
+        // Inercia de rotación
+        if (!pointerDown) {
+          rotY += velY;
+          velY += (baseVelY - velY) * 0.035;
+        }
+
+        // Física elástica del pulso al tocar
+        const springForce = (1.0 - pulseScale) * 0.16;
+        pulseVel = (pulseVel + springForce) * 0.82;
+        pulseScale += pulseVel;
+
+        // Onda luminosa ascendente
+        if (waveActive) {
+          waveY -= 5.2;
+          if (waveY < -175) {
+            waveActive = false;
+          }
+        }
+
+        if (lightMode === 3) {
+          renderBimWireframe(time);
+        } else {
+          renderFestiveTree(time);
+        }
+
+        renderBurstSparks();
+        renderSeismicWave();
+        renderCivilFinale(time);
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        resizeSeismicCanvas();
+        resizeCivilCanvas();
+      });
+      window.onload = function () {
+        buildBackgroundScene();
+        buildTree();
+        buildSnow();
+        showTab(initialTab);
+        resizeCanvas();
+        resizeSeismicCanvas();
+        resizeCivilCanvas();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
